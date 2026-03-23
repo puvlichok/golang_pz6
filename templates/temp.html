@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР6 — Розрахунок навантажень методом УД</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Розрахунок електричних навантажень методом впорядкованих діаграм (Варіант 3)</h1>
+        </header>
+
+        <section class="form-section">
+            <form method="POST">
+                <label>Список ЕП (по одному на рядок: кількість Pn(kВт) Kв cosφ)</label><br>
+                <textarea name="eps" rows="8" style="width:100%" required>
+5 10 0.8 0.85
+3 15 0.7 0.9
+8 7.5 0.65 0.8
+4 22 0.75 0.85
+2 30 0.9 0.95
+</textarea>
+                <button type="submit">Розрахувати за методом УД</button>
+            </form>
+        </section>
+
+        {{if .Result.TotalPn}}
+        <section class="results">
+            <h2>Результати</h2>
+            <table>
+                <thead><tr><th>ЕП</th><th>Кількість</th><th>Pн, кВт</th><th>Kв</th><th>cosφ</th></tr></thead>
+                <tbody>
+                {{range .EPs}}
+                <tr><td>Група</td><td>{{.Quantity}}</td><td>{{.Power}}</td><td>{{.Kv}}</td><td>{{.Cos}}</td></tr>
+                {{end}}
+                </tbody>
+            </table>
+
+            <div class="output-card">
+                <ul class="result-list">
+                    <li>Kв (груповий коеф. використання): <strong>{{printf "%.3f" .Result.Kv}}</strong></li>
+                    <li>ne (ефективна кількість ЕП): <strong>{{printf "%.0f" .Result.Ne}}</strong></li>
+                    <li>Kr (коеф. максимуму): <strong>{{printf "%.2f" .Result.Kr}}</strong></li>
+                    <li><strong>Pp = {{printf "%.1f" .Result.Pp}} кВт</strong></li>
+                    <li>Qp = {{printf "%.1f" .Result.Qp}} кВар</li>
+                    <li>Sp = {{printf "%.1f" .Result.Sp}} кВА</li>
+                    <li><strong>Ip = {{printf "%.1f" .Result.Ip}} А (0.38 кВ)</strong></li>
+                </ul>
+            </div>
+            <p><em>Метод впорядкованих діаграм (Каялов). Kr = 1.25 (як у контрольному прикладі).</em></p>
+        </section>
+        {{end}}
+    </div>
+</body>
+</html>
